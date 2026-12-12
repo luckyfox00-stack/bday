@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Рождения, Анна! 🎉</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fbc2eb 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 35px 25px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            z-index: 10;
+            position: relative;
+        }
+        h1 { 
+            color: #d63384; 
+            font-size: 2em; 
+            margin-bottom: 15px; 
+            line-height: 1.2;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+        .subtitle { 
+            color: #555; 
+            font-size: 1.1em; 
+            margin-bottom: 25px; 
+            line-height: 1.5; 
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #ff4d6d 0%, #ff758f 100%);
+            color: #fff;
+            border: none;
+            padding: 16px 35px;
+            font-size: 1.15em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            box-shadow: 0 5px 20px rgba(255, 77, 109, 0.4);
+        }
+        .btn:hover { 
+            transform: scale(1.05); 
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.6);
+        }
+
+        .video-box {
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid #fff;
+            margin-bottom: 25px;
+            background: #000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .congrats { display: none; animation: fadeIn 1s; }
+        @keyframes fadeIn { 
+            from {opacity: 0; transform: translateY(30px);} 
+            to {opacity: 1; transform: translateY(0);} 
+        }
+
+        .card {
+            background: linear-gradient(135deg, #fff0f6 0%, #ffe4e6 100%);
+            border: 2px solid #ffccd5;
+            border-radius: 15px;
+            padding: 25px 20px;
+            margin-top: 20px;
+        }
+        .card h3 { 
+            color: #d63384; 
+            font-size: 1.3em; 
+            margin-bottom: 15px; 
+        }
+        .card p { 
+            color: #555; 
+            font-size: 1em; 
+            line-height: 1.6; 
+            margin-bottom: 10px; 
+        }
+        .stamp {
+            display: inline-block;
+            background: #d63384;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.95em;
+            margin-top: 15px;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(214, 51, 132, 0.3);
+        }
+
+        /* Конфетти */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff4d6d;
+            animation: fall linear forwards;
+            top: -20px;
+            z-index: 1;
+        }
+        @keyframes fall {
+            to { 
+                transform: translateY(110vh) rotate(720deg); 
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Конфетти будут создаваться через JS -->
+
+    <div class="container">
+        <!-- ЭКРАН 1: Приветствие -->
+        <div id="screen1">
+            <h1>С Днём Рождения, Анна! 🎂</h1>
+            <p class="subtitle">У меня есть для тебя маленькое поздравление. Готов?</p>
+            <button class="btn" onclick="showCongrats()">🎁 Открыть подарок</button>
+        </div>
+
+        <!-- ЭКРАН 2: Видео и поздравление -->
+        <div class="congrats" id="screen2">
+            <h1>Поздравляю! 🥳</h1>
+            
+            <div class="video-box" id="videoBox" style="display: block;">
+                <!-- 👇 ВСТАВЬ СЮДА НОМЕР ВИДЕО ИЗ TIKTOK 👇 -->
+                <iframe 
+                    src="https://www.tiktok.com/embed/7384920192837465345" 
+                    width="100%" 
+                    height="550" 
+                    frameborder="0" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="card">
+                <h3>✨ Пожелания для тебя ✨</h3>
+                <p>Аня, желаю тебе классного настроения каждый день, лёгкой учёбы, крутых друзей и чтобы все мечты сбывались!</p>
+                <p>Оставайся такой же классной! 💖</p>
+                <div class="stamp">С Днём Рождения!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showCongrats() {
+            document.getElementById('screen1').style.display = 'none';
+            document.getElementById('screen2').style.display = 'block';
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const colors = ['#ff4d6d', '#ff758f', '#ffb3c1', '#ffd6e0', '#ffccd5', '#c9184a', '#ffb3c6', '#ff85a1'];
+            const emojis = ['🎉', '🎂', '🎈', '✨', '🌸', '🎁', '💖'];
+            
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    
+                    // Случайный цвет или эмодзи
+                    if (Math.random() > 0.5) {
+                        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    } else {
+                        confetti.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                        confetti.style.background = 'transparent';
+                        confetti.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    }
+                    
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                    confetti.style.height = confetti.style.width;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>

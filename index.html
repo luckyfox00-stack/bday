@@ -12,42 +12,58 @@
             min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start;
             padding: 20px;
-            overflow: hidden;
+            overflow-x: hidden;
             position: relative;
         }
         .container {
             background: rgba(255, 255, 255, 0.95);
             border-radius: 25px;
-            padding: 35px 25px;
+            padding: 30px 20px;
             max-width: 420px;
             width: 100%;
             text-align: center;
             box-shadow: 0 15px 50px rgba(0,0,0,0.15);
             z-index: 10;
             position: relative;
+            margin: 20px auto;
         }
         h1 { 
             color: #d63384; 
-            font-size: 2em; 
+            font-size: 1.8em; 
             margin-bottom: 15px; 
             line-height: 1.2;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
         }
         .subtitle { 
             color: #555; 
-            font-size: 1.1em; 
-            margin-bottom: 25px; 
+            font-size: 1em; 
+            margin-bottom: 20px; 
             line-height: 1.5; 
         }
         
+        .code-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ffccd5;
+            border-radius: 50px;
+            font-size: 1em;
+            text-align: center;
+            outline: none;
+            color: #d63384;
+            background: #fff0f6;
+            margin-bottom: 15px;
+            transition: border 0.3s;
+        }
+        .code-input:focus { border-color: #d63384; }
+        .code-input::placeholder { color: #ffb3c1; }
+
         .btn {
             background: linear-gradient(135deg, #ff4d6d 0%, #ff758f 100%);
             color: #fff;
             border: none;
-            padding: 16px 35px;
-            font-size: 1.15em;
+            padding: 14px 30px;
+            font-size: 1.1em;
             border-radius: 50px;
             cursor: pointer;
             font-weight: bold;
@@ -56,8 +72,16 @@
             box-shadow: 0 5px 20px rgba(255, 77, 109, 0.4);
         }
         .btn:hover { 
-            transform: scale(1.05); 
+            transform: scale(1.02); 
             box-shadow: 0 8px 25px rgba(255, 77, 109, 0.6);
+        }
+
+        .error-msg {
+            color: #d63384;
+            font-size: 0.9em;
+            margin-top: 15px;
+            display: none;
+            font-weight: bold;
         }
 
         .video-box {
@@ -65,7 +89,7 @@
             border-radius: 15px;
             overflow: hidden;
             border: 3px solid #fff;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             background: #000;
             box-shadow: 0 5px 20px rgba(0,0,0,0.1);
             display: none;
@@ -81,17 +105,17 @@
             background: linear-gradient(135deg, #fff0f6 0%, #ffe4e6 100%);
             border: 2px solid #ffccd5;
             border-radius: 15px;
-            padding: 25px 20px;
+            padding: 20px 15px;
             margin-top: 20px;
         }
         .card h3 { 
             color: #d63384; 
-            font-size: 1.3em; 
-            margin-bottom: 15px; 
+            font-size: 1.2em; 
+            margin-bottom: 12px; 
         }
         .card p { 
             color: #555; 
-            font-size: 1em; 
+            font-size: 0.95em; 
             line-height: 1.6; 
             margin-bottom: 10px; 
         }
@@ -101,7 +125,7 @@
             color: #fff;
             padding: 8px 20px;
             border-radius: 50px;
-            font-size: 0.95em;
+            font-size: 0.9em;
             margin-top: 15px;
             font-weight: bold;
             box-shadow: 0 3px 10px rgba(214, 51, 132, 0.3);
@@ -109,13 +133,14 @@
 
         /* Конфетти */
         .confetti {
-            position: absolute;
+            position: fixed;
             width: 10px;
             height: 10px;
             background: #ff4d6d;
             animation: fall linear forwards;
             top: -20px;
             z-index: 1;
+            pointer-events: none;
         }
         @keyframes fall {
             to { 
@@ -123,15 +148,32 @@
                 opacity: 0;
             }
         }
+
+        /* Адаптация для телефонов */
+        @media (max-width: 480px) {
+            body { padding: 10px; }
+            .container { padding: 25px 15px; margin: 10px auto; }
+            h1 { font-size: 1.5em; }
+            .subtitle { font-size: 0.95em; }
+            .btn { padding: 12px 25px; font-size: 1em; }
+            .video-box { margin-bottom: 15px; }
+            .card { padding: 15px 12px; }
+            .card h3 { font-size: 1.1em; }
+            .card p { font-size: 0.9em; }
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- ЭКРАН 1: Приветствие -->
+        <!-- ЭКРАН 1: Ввод кодового слова -->
         <div id="screen1">
             <h1>С Днём Рождения, Анна! 🎂</h1>
-            <p class="subtitle">У меня есть для тебя маленькое поздравление. Готов?</p>
-            <button class="btn" onclick="showCongrats()">🎁 Открыть подарок</button>
+            <p class="subtitle">Чтобы открыть подарок, введи секретное кодовое слово:</p>
+            
+            <input type="text" id="codeInput" class="code-input" placeholder="Введи кодовое слово..." autocomplete="off">
+            
+            <button class="btn" onclick="checkCode()">🔓 Разблокировать подарок</button>
+            <p class="error-msg" id="errorMsg">Не-а! Подсказка: это про то, как создан этот сайт 😉</p>
         </div>
 
         <!-- ЭКРАН 2: Видео и поздравление -->
@@ -142,7 +184,7 @@
                 <iframe 
                     src="https://www.tiktok.com/embed/7679795239250332950" 
                     width="100%" 
-                    height="550" 
+                    height="450" 
                     frameborder="0" 
                     allowfullscreen>
                 </iframe>
@@ -158,15 +200,42 @@
     </div>
 
     <script>
-        function showCongrats() {
-            document.getElementById('screen1').style.display = 'none';
-            document.getElementById('screen2').style.display = 'block';
-            createConfetti();
+        function checkCode() {
+            // Берём то, что ввела Анна, убираем пробелы и делаем маленькими буквами
+            const input = document.getElementById('codeInput').value.trim().toLowerCase().replace(/\s+/g, '');
+            
+            // Правильное кодовое слово
+            const correctCode = "сделанносдушой";
+
+            if (input === correctCode) {
+                // Если верно
+                document.getElementById('screen1').style.display = 'none';
+                document.getElementById('screen2').style.display = 'block';
+                createConfetti();
+            } else {
+                // Если ошибка
+                const errorMsg = document.getElementById('errorMsg');
+                errorMsg.style.display = 'block';
+                
+                // Трясём поле ввода
+                const inputField = document.getElementById('codeInput');
+                inputField.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    inputField.style.animation = 'none';
+                }, 500);
+            }
         }
+
+        // Добавляем возможность нажать Enter на клавиатуре
+        document.getElementById('codeInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkCode();
+            }
+        });
 
         function createConfetti() {
             const colors = ['#ff4d6d', '#ff758f', '#ffb3c1', '#ffd6e0', '#ffccd5', '#c9184a', '#ffb3c6', '#ff85a1'];
-            const emojis = ['🎉', '🎂', '🎈', '✨', '🌸', '🎁', ];
+            const emojis = ['🎉', '🎂', '🎈', '✨', '🌸', '🎁'];
             
             for (let i = 0; i < 80; i++) {
                 setTimeout(() => {
@@ -193,6 +262,19 @@
                 }, i * 50);
             }
         }
+
+        // Анимация тряски
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes shake {
+                0% { transform: translateX(0); }
+                25% { transform: translateX(-10px); }
+                50% { transform: translateX(10px); }
+                75% { transform: translateX(-10px); }
+                100% { transform: translateX(0); }
+            }
+        `;
+        document.head.appendChild(style);
     </script>
 </body>
 </html>

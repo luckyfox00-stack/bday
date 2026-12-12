@@ -199,25 +199,21 @@
         </div>
     </div>
 
-    <script>
+        <script>
         function checkCode() {
-            // Берём то, что ввела Анна, убираем пробелы и делаем маленькими буквами
+            // Берём текст, убираем пробелы и делаем маленькими буквами
             const input = document.getElementById('codeInput').value.trim().toLowerCase().replace(/\s+/g, '');
             
-            // Правильное кодовое слово
-            const correctCode = "сделано с душой";
-
-            if (input === correctCode) {
-                // Если верно
+            // Проверяем, есть ли в тексте слова "сделано" и "душой"
+            // Это спасёт от ошибок Т9, лишних букв и пробелов!
+            if (input.includes("сделано") && input.includes("душой")) {
                 document.getElementById('screen1').style.display = 'none';
                 document.getElementById('screen2').style.display = 'block';
                 createConfetti();
             } else {
-                // Если ошибка
                 const errorMsg = document.getElementById('errorMsg');
                 errorMsg.style.display = 'block';
                 
-                // Трясём поле ввода
                 const inputField = document.getElementById('codeInput');
                 inputField.style.animation = 'shake 0.5s';
                 setTimeout(() => {
@@ -226,6 +222,55 @@
             }
         }
 
+        // Кнопка Enter на клавиатуре
+        document.getElementById('codeInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkCode();
+            }
+        });
+
+        function createConfetti() {
+            const colors = ['#ff4d6d', '#ff758f', '#ffb3c1', '#ffd6e0', '#ffccd5', '#c9184a', '#ffb3c6', '#ff85a1'];
+            const emojis = ['🎉', '🎂', '🎈', '✨', '🌸', '🎁'];
+            
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    
+                    if (Math.random() > 0.5) {
+                        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    } else {
+                        confetti.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                        confetti.style.background = 'transparent';
+                        confetti.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    }
+                    
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                    confetti.style.height = confetti.style.width;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 50);
+            }
+        }
+
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes shake {
+                0% { transform: translateX(0); }
+                25% { transform: translateX(-10px); }
+                50% { transform: translateX(10px); }
+                75% { transform: translateX(-10px); }
+                100% { transform: translateX(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
         // Добавляем возможность нажать Enter на клавиатуре
         document.getElementById('codeInput').addEventListener('keypress', function (e) {
             if (e.key === 'Enter') {
